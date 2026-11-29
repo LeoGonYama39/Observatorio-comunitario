@@ -1,8 +1,8 @@
-# Observatorio Comunitario — Sistema de Gestión
+# Observatorio Comunitario 
 
 Sistema web desarrollado en **Laravel 13** (PHP 8.4) para la gestión operativa, seguimiento de casos y administración de catálogos del centro comunitario.
 
-El entorno de desarrollo y pruebas está completamente contenerizado mediante **Docker Compose** (Nginx, PHP-FPM 8.4, MariaDB y phpMyAdmin), por lo que no es necesario instalar PHP, Composer ni bases de datos directamente en tu computadora.
+El entorno de desarrollo y pruebas está completamente contenerizado mediante **Docker Compose** (Nginx, PHP-FPM 8.4, MariaDB y phpMyAdmin), por lo que no es necesario instalar PHP, Composer ni bases de datos directamente en la computadora.
 
 ## 1. Requisitos previos
 
@@ -69,10 +69,6 @@ docker compose exec -T db mariadb -u root -p123 centro_comunitario < database/se
 * **Aplicación Laravel:** `http://localhost:8000`
 * **phpMyAdmin:** `http://localhost:8081`
 
-**Credenciales de acceso (datos de prueba):**
-* **Correo:** `admin@ejemplo.com` *(actualiza este dato con el usuario incluido en el `.sql`)*
-* **Contraseña:** `12345678`
-
 ## 3. Comandos de uso diario
 
 Todos los comandos de PHP, Composer o Artisan deben ejecutarse anteponiendo `docker compose exec app`:
@@ -80,50 +76,24 @@ Todos los comandos de PHP, Composer o Artisan deben ejecutarse anteponiendo `doc
 | Acción | Comando |
 | :--- | :--- |
 | Encender el entorno | `docker compose up -d` |
-| Apagar el entorno (conserva datos) | `docker compose down` |
+| Apagar el entorno | `docker compose down` |
 | Ejecutar migraciones nuevas | `docker compose exec app php artisan migrate` |
 | Crear un controlador o migración | `docker compose exec app php artisan make:migration nombre` |
 | Limpiar caché de Laravel | `docker compose exec app php artisan optimize:clear` |
 | Instalar un paquete de Composer | `docker compose exec app composer require paquete/nombre` |
 | Ver logs en tiempo real | `docker compose logs -f app` |
 
-> **Nota sobre permisos:** Si creas archivos nuevos mediante `php artisan make:...` dentro del contenedor, puedes recuperar la propiedad en tu editor ejecutando `sudo chown -R $USER:$USER app database resources routes`.
 
-## 4. Flujo de trabajo en equipo (Git y GitHub)
-
-Para evitar conflictos entre desarrolladores y mantener estable la versión que revisa la coordinación:
-
-1. **Rama `main` protegida:** Nadie hace `git push` directo a `main`. Esta rama refleja siempre una versión funcional y es la que corre en el servidor de pruebas en la nube.
-2. **Trabaja siempre en tu propia rama:** Antes de iniciar una tarea, actualiza `main` y crea una rama descriptiva:
-
-   ```bash
-   git checkout main
-   git pull origin main
-   git checkout -b feature/nombre-de-tu-modulo
-   ```
-
-3. **Sube tus avances y abre un Pull Request (PR):**
-
-   ```bash
-   git add .
-   git commit -m "Descripción clara del cambio"
-   git push origin feature/nombre-de-tu-modulo
-   ```
-
-   Luego entra a GitHub, abre un **Pull Request** hacia `main` y espera la revisión/aprobación antes de fusionar.
-
-4. **Si modificaste la base de datos:** Incluye siempre el archivo de migración (`database/migrations/...`) dentro de tu Pull Request para que el resto del equipo pueda replicar el cambio con `php artisan migrate`.
-
-## 5. Notas para despliegue en servidor remoto (Staging / Producción)
+## Notas para despliegue en servidor remoto (Staging / Producción)
 
 Al levantar este mismo repositorio en un servidor Ubuntu público:
 
-1. Edita el `.env` del servidor **antes** de ejecutar `docker compose up -d --build`:
-   * Cambia `APP_ENV=staging` (o `production`) y `APP_DEBUG=false`.
+1. Editar el `.env` del servidor **antes** de ejecutar `docker compose up -d --build`:
+   * Cambiar `APP_ENV=staging` (o `production`) y `APP_DEBUG=false`.
    * Actualiza `APP_URL=http://IP_O_DOMINIO` y `APP_PORT=80`.
-   * Reemplaza `DB_PASSWORD` y `DB_ROOT_PASSWORD` por contraseñas seguras **sin el símbolo `$`** (Docker Compose interpreta `$` como variable de entorno).
-2. Al importar `datos_prueba.sql` en el servidor, sustituye `123` en el comando del Paso 6 por la contraseña definida en `DB_ROOT_PASSWORD`.
-3. phpMyAdmin está configurado en `127.0.0.1:8081` para no quedar expuesto a internet. Para administrarlo de forma segura desde tu computadora, abre un túnel SSH:
+   * Reemplaza `DB_PASSWORD` y `DB_ROOT_PASSWORD` por contraseñas seguras **sin `$`**.
+2. Al importar `datos_prueba.sql` en el servidor, sustituir `123` en el comando del Paso 6 por la contraseña definida en `DB_ROOT_PASSWORD`.
+3. phpMyAdmin está configurado en `127.0.0.1:8081` para no quedar expuesto al público. Para administrarlo de forma segura desde tu computadora, abre un túnel SSH:
 
    ```bash
    ssh -L 8081:localhost:8081 usuario@IP_DEL_SERVIDOR
