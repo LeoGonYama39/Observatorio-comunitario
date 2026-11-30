@@ -20,3 +20,5 @@ RUN printf "upload_max_filesize = 64M\npost_max_size = 64M\n" > /usr/local/etc/p
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
+
+RUN git config --global --add safe.directory /var/www/html
