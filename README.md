@@ -16,7 +16,7 @@ Sigue estos pasos la primera vez que clones el proyecto en tu máquina:
 ### Paso 1: Clonar el repositorio
 
 ```bash
-git clone https://github.com/LeoGonYama39/observatorio-comunitario.git
+git clone [https://github.com/LeoGonYama39/observatorio-comunitario.git](https://github.com/LeoGonYama39/Observatorio-comunitario.git)
 cd observatorio-comunitario
 ```
 
